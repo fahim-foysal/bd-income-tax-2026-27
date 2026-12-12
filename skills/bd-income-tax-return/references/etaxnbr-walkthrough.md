@@ -1,4 +1,4 @@
-# etaxnbr.gov.bd e-Return — screen-by-screen walkthrough
+# NBR e-Return portal — screen-by-screen walkthrough
 
 Recorded from a real salaried-employee filing for tax year 2026-27 (November 2026). Labels may shift slightly between years; if a screen differs, take a screenshot and adapt rather than guessing.
 
@@ -90,10 +90,10 @@ Rows (amount + comment): Food, clothing and other essentials · Accommodation ·
 - Only then "Proceed to online return".
 
 ## 11. Return View and submit
-Return View shows the complete IT-11GA, Schedule 1 (salary), Schedule 5 (rebate), IT-10BB, IT-10B, sources-of-fund attachment, financial-asset attachment and tax-payment attachment (challan no., status VERIFIED). Read it through with the taxpayer, then **Submit Return** only on their explicit instruction. Download the acknowledgement receipt.
+Return View shows the complete IT-11GA, Schedule 1 (salary), Schedule 5 (rebate), IT-10BB, IT-10B, sources-of-fund attachment, financial-asset attachment and tax-payment attachment (challan no., status VERIFIED). Read it through with the taxpayer, then **Submit Return** only on their explicit instruction. Save the acknowledgement receipt as PDF.
 
 ## 12. After submission
-- Tax Record menu: TIN certificate, **Income Tax Certificate** (PSR — custom criteria tick boxes add Total Income / Net Wealth / Paid Tax to the certificate; Download button), acknowledgement receipt, final return view, challan history, archive. Choose the assessment year in the top dropdown first.
+- Tax Record menu: TIN certificate, **Income Tax Certificate** (PSR — custom criteria tick boxes add Total Income / Net Wealth / Paid Tax to the certificate; a button saves it as PDF), acknowledgement receipt, final return view, challan history, archive. Choose the assessment year in the top dropdown first.
 - Mistake found? Submission → Revised Return u/s 180(2), within 180 days.
 
 ## 13. Trap list

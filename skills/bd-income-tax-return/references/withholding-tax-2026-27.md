@@ -3,11 +3,11 @@
 Use this to check a TDS certificate, a bank's interest deduction or a payslip, and to gross up a net receipt. In the return, TDS is a **credit** (not final) unless noted.
 
 Sources:
-- Withholding Tax Rules 2026 (উৎসে কর বিধিমালা ২০২৬), SRO 210-Law/Income Tax-1/2026, 8 June 2026, in force 1 July 2026: https://nbr.gov.bd/uploads/rules/SRO-210,_08_Jun,_2026.pdf
+- Withholding Tax Rules 2026 (উৎসে কর বিধিমালা ২০২৬), SRO 210-Law/Income Tax-1/2026, 8 June 2026, in force 1 July 2026 (NBR website, Rules section)
 - Income Tax Act 2023 as amended by the Finance Act 2026
 - NBR Aykor Nirdeshika 2026-27
 
-An amendment to the rules was gazetted 5 July 2026: https://nbr.gov.bd/uploads/rules/With_holding_2026.pdf. It is in Bijoy font and could not be read. If a rate below decides the answer, check that PDF or the certificate itself.
+An amendment to the rules was gazetted 5 July 2026 (NBR website, Rules section). It is in Bijoy font and could not be read. If a rate below decides the answer, check that amendment or the certificate itself.
 
 ## Income a salaried or professional person receives
 | Payment | Rate | Source |
