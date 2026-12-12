@@ -5,7 +5,7 @@ description: Calculate Bangladesh individual income tax for tax year 2026-27 (NB
 
 # Bangladesh Income Tax Return (individual, e-Return)
 
-This skill helps a resident individual taxpayer in Bangladesh produce an **accurate** return and file it on **etaxnbr.gov.bd**. It was built from a real end-to-end filing; the gotchas in `references/etaxnbr-walkthrough.md` are things that actually went wrong on the live site.
+This skill helps a resident individual taxpayer in Bangladesh produce an **accurate** return and file it on the **NBR e-Return portal**. It was built from a real end-to-end filing; the gotchas in `references/etaxnbr-walkthrough.md` are things that actually went wrong on the live site.
 
 The deliverable is a filed return, or — when you can't operate the site — a complete, field-by-field filing sheet the taxpayer can type in themselves.
 
@@ -96,7 +96,7 @@ Read `references/it10b-reconciliation.md`. The identity the e-Return enforces is
 
 The Summary block on the Assets page shows a **Difference** that must be 0. Cash in hand is a legitimate balancing figure only within reason — prefer the user's real estimate. For first-time filers the opening net wealth is simply what they held on the previous 30 June.
 
-## Step 6 — File on etaxnbr.gov.bd
+## Step 6 — File on the NBR e-Return portal
 
 Follow `references/etaxnbr-walkthrough.md` screen by screen. It lists every screen, the fields, and the traps (decimal points silently stripped, required branch name, gold quantity, assessment-year dropdown, exempt-income toggles that delete data, donation double-counting, pay-before-submit).
 
@@ -104,7 +104,7 @@ Order: Assessment → Additional info → Income (employment, financial assets, 
 
 ## Step 7 — After filing
 
-- Download the **acknowledgement slip** and keep the **challan**.
+- Save the **acknowledgement slip** and keep the **challan**.
 - **Income tax certificate (PSR)**: Tax Record → Income Tax Certificate. Custom criteria can add Total Income / Net Wealth / Paid Tax. Available later too.
 - Revised return u/s 180(2) is possible within 180 days if something was wrong.
 - Write a short carry-forward note: closing net wealth (next year's opening), investments paid this year but certified next year (claim once only), DPS installments that fall in the next year, TIN to give the bank.
