@@ -12,12 +12,12 @@ This plugin helps an individual taxpayer in Bangladesh work out their income tax
 Just ask Claude something like "How much income tax do I pay for 2026-27? I'm a woman, salary 12 lakh, DPS 1 lakh."
 
 ## This edition has no code
-Claude computes the tax step by step from the rules in this plugin, and checks its method against the closest of the 32 worked examples printed in the NBR guide. In testing, it matched an exact calculator on 10 of 10 complicated cases. The **full edition**, with a Python calculator that reproduces all 32 guide examples automatically, is on the `main` branch of [fahim-foysal/bd-income-tax-2026-27](https://github.com/fahim-foysal/bd-income-tax-2026-27).
+Claude computes the tax step by step from the rules in this plugin, and checks its method against the closest of the 32 worked examples printed in the NBR guide. In testing, it matched the exact figures on 10 of 10 complicated cases. Source: [fahim-foysal/bd-income-tax-2026-27](https://github.com/fahim-foysal/bd-income-tax-2026-27).
 
-## What it runs and what it sends
-- **Runs:** nothing. The plugin contains only instructions (Markdown), rules and examples (JSON) and an icon.
-- **Sends:** nothing. No network calls, MCP servers or hooks, and no data is stored. Your documents stay in your Claude conversation.
-- When you ask it to help on etaxnbr.gov.bd, Claude never presses the final *Submit Return* without your explicit go-ahead. You log in and pay yourself.
+## What it contains and what it sends
+- **Contains:** only instructions (Markdown), rules and examples (JSON) and an icon.
+- **Sends:** nothing. No network calls, and no data is stored. Your documents stay in your Claude conversation.
+- When you ask it to help on etaxnbr.gov.bd, Claude never presses the final *Submit Return* without your explicit go-ahead. You sign in and pay yourself.
 
 ## Privacy
 The plugin stores and sends nothing. See the [privacy policy](PRIVACY.md).
