@@ -11,6 +11,7 @@ Run from anywhere in the repo, after every change to main:
 """
 import argparse
 import json
+import re
 import shutil
 import subprocess
 import tempfile
@@ -19,7 +20,7 @@ from pathlib import Path
 BRANCH = "directory"
 SKILL = "skills/bd-income-tax-return"
 ALLOWED = {".md", ".json", ".png"}
-ALLOWED_NAMES = {"LICENSE", ".gitignore"}
+ALLOWED_NAMES = {"LICENSE"}
 
 HAND_METHOD = """Then compute by hand, showing every line, in this order (rules and page numbers: `references/rules-2026-27.md`; machine-readable figures: `rules/2026-27.json`):
 1. Income by head, exemptions (salary 1/3 or govt pay-scale rule; agriculture/para 20A; listed-gain 50L), income deductions → income at slab rates; special-rate income (dividend, long-term capital gain, gold, developer flat) separately.
@@ -50,12 +51,12 @@ This plugin helps an individual taxpayer in Bangladesh work out their income tax
 Just ask Claude something like "How much income tax do I pay for 2026-27? I'm a woman, salary 12 lakh, DPS 1 lakh."
 
 ## This edition has no code
-Claude computes the tax step by step from the rules in this plugin, and checks its method against the closest of the 32 worked examples printed in the NBR guide. In testing, it matched an exact calculator on 10 of 10 complicated cases. The **full edition**, with a Python calculator that reproduces all 32 guide examples automatically, is on the `main` branch of [fahim-foysal/bd-income-tax-2026-27](https://github.com/fahim-foysal/bd-income-tax-2026-27).
+Claude computes the tax step by step from the rules in this plugin, and checks its method against the closest of the 32 worked examples printed in the NBR guide. In testing, it matched the exact figures on 10 of 10 complicated cases. Source: [fahim-foysal/bd-income-tax-2026-27](https://github.com/fahim-foysal/bd-income-tax-2026-27).
 
-## What it runs and what it sends
-- **Runs:** nothing. The plugin contains only instructions (Markdown), rules and examples (JSON) and an icon.
-- **Sends:** nothing. No network calls, MCP servers or hooks, and no data is stored. Your documents stay in your Claude conversation.
-- When you ask it to help on etaxnbr.gov.bd, Claude never presses the final *Submit Return* without your explicit go-ahead. You log in and pay yourself.
+## What it contains and what it sends
+- **Contains:** only instructions (Markdown), rules and examples (JSON) and an icon.
+- **Sends:** nothing. No network calls, and no data is stored. Your documents stay in your Claude conversation.
+- When you ask it to help on etaxnbr.gov.bd, Claude never presses the final *Submit Return* without your explicit go-ahead. You sign in and pay yourself.
 
 ## Privacy
 The plugin stores and sends nothing. See the [privacy policy](PRIVACY.md).
@@ -65,6 +66,28 @@ This is not legal or tax advice. Tax law and the e-Return portal change. You are
 
 ## License
 MIT. See [LICENSE](LICENSE).
+"""
+
+PRIVACY = """# Privacy policy — Bangladesh Income Tax 2026-27 (Claude plugin)
+
+Last updated: 13 December 2026
+
+## What the plugin reads
+To work out your tax, Claude reads only what you choose to share in your conversation. This can include your name, TIN, salary, bank statements, investment certificates, assets and liabilities.
+
+## What the plugin stores
+Nothing. The plugin has no server, database, account system, analytics or tracking. It keeps no copy of anything you share.
+
+## What the plugin sends
+Nothing. It contains only instructions, tax rules and worked examples, and makes no network calls.
+
+If you ask Claude to help you on the NBR e-Return portal, you sign in and pay yourself. That site's own privacy terms apply there.
+
+## Your conversation
+Your conversation with Claude, including any documents you share, is handled by Anthropic under Anthropic's own privacy policy and your Claude account choices. The author of this plugin cannot see your conversations.
+
+## Contact
+Questions or concerns: open an issue in the plugin's GitHub repository, linked from the plugin listing.
 """
 
 
@@ -85,9 +108,9 @@ def build(src: Path, out: Path):
     manifest["description"] += " No-code edition: Claude computes from the bundled rules and NBR worked examples."
     (out / ".claude-plugin/plugin.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n")
     shutil.copy(src / manifest["icon"], out / manifest["icon"])
-    for name in ("LICENSE", ".gitignore", "PRIVACY.md"):
-        shutil.copy(src / name, out / name)
+    shutil.copy(src / "LICENSE", out / "LICENSE")
     (out / "README.md").write_text(README)
+    (out / "PRIVACY.md").write_text(PRIVACY)
 
     # skill without scripts/
     shutil.copytree(src / SKILL, out / SKILL, ignore=shutil.ignore_patterns("scripts", "__pycache__", "*.pyc"))
@@ -126,7 +149,7 @@ def build(src: Path, out: Path):
         if f.is_file() and ".git" not in f.parts and f.suffix not in ALLOWED and f.name not in ALLOWED_NAMES:
             raise SystemExit(f"build_directory: disallowed file {f.relative_to(out)}")
     for f in out.rglob("*"):
-        if f.is_file() and f.suffix == ".md" and ("bd_tax_calc" in f.read_text() or "calculator" in f.read_text() and f.name not in ("README.md", "PRIVACY.md")):
+        if f.is_file() and f.suffix == ".md" and re.search(r"bd_tax_calc|calculator|python|\binstall\b", f.read_text(), re.I):
             raise SystemExit(f"build_directory: script still mentioned in {f.relative_to(out)}")
 
 
